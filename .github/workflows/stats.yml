@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -28,5 +30,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add assets/stats-light.svg assets/stats-dark.svg
-          git diff --staged --quiet || git commit -m "chore: update stats [skip ci]"
-          git push
+          if git diff --staged --quiet; then
+            echo "No stats changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update stats [skip ci]"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push; then
+              echo "pushed on attempt $i"
+              break
+            fi
+            echo "push attempt $i failed, retrying..."
+            sleep 3
+          done
