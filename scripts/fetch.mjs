@@ -104,42 +104,100 @@ async function fetchAuthoredCommits(login) {
   return body.total_count;
 }
 
-async function fetchLanguages(login) {
-  const bytes = {};
-  const colors = {};
-  let cursor = null;
-  let more = true;
+// --- Languages from the author's actual PR diffs (lines added) ---
+// Skip repos that are unrelated to AI-infra (e.g. undergrad smart-car course projects) and
+// the profile / notes repos, and skip test / docs files.
+const EXCLUDE_REPOS = new Set([
+  'bxhsiman/buptsmartcartask2',
+  'bxhsiman/buptsmartcarlearning',
+  'hereisaway/hereisaway',
+  'hereisaway/pegainfer-work-notes',
+  'hereisaway/vllm-ascend-contrib-analysis',
+  'hereisaway/minicpm5-contribution-analysis',
+  'datawhalechina/hello-rocm',
+]);
 
-  while (more) {
-    const { user } = await gql(
-      `query($login:String!,$cursor:String){ user(login:$login){
-        repositories(first:100, ownerAffiliations:OWNER, isFork:true, after:$cursor){
-          pageInfo { hasNextPage endCursor }
-          nodes { languages(first:100, orderBy:{field:SIZE,direction:DESC}){ edges { size node { name color } } } }
-        }
-      } }`,
-      { login, cursor },
+const LANG_BY_EXT = {
+  py: 'Python', c: 'C', h: 'C', cpp: 'C++', cc: 'C++', cxx: 'C++', hpp: 'C++', hh: 'C++',
+  cu: 'Cuda', cuh: 'Cuda', rs: 'Rust', go: 'Go', js: 'JavaScript', jsx: 'JavaScript',
+  ts: 'TypeScript', tsx: 'TypeScript', sh: 'Shell', bash: 'Shell', hip: 'HIP', metal: 'Metal',
+  s: 'Assembly', java: 'Java', kt: 'Kotlin', proto: 'Protocol Buffer', ipynb: 'Jupyter Notebook',
+  cmake: 'CMake', html: 'HTML', css: 'CSS', lua: 'Lua', rb: 'Ruby', swift: 'Swift',
+};
+const SKIP_EXT = new Set([
+  'md', 'rst', 'txt', 'json', 'yaml', 'yml', 'toml', 'ini', 'cfg', 'lock', 'svg', 'png', 'jpg',
+  'jpeg', 'gif', 'csv', 'tsv', 'j2', 'bin', 'safetensors', 'gitignore', 'dockerignore',
+]);
+const LANG_COLORS = {
+  Python: '#3572A5', Rust: '#dea584', 'C++': '#f34b7d', C: '#555555', Cuda: '#3A4E3A',
+  Shell: '#89e051', Go: '#00ADD8', JavaScript: '#f1e05a', TypeScript: '#3178c6', HIP: '#4F5D95',
+  Metal: '#8f14e9', Assembly: '#6E4C13', Java: '#b07219', HTML: '#e34c26',
+};
+
+function isTestFile(fn) {
+  return (
+    /(^|\/)(tests?|testing)\//i.test(fn) ||
+    /(^|\/)test_[^/]*$/i.test(fn) ||
+    /_test\.[A-Za-z0-9]+$/i.test(fn) ||
+    /\.test\.[A-Za-z0-9]+$/i.test(fn)
+  );
+}
+
+async function fetchPrLanguages(login) {
+  const gh = { authorization: `bearer ${TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'hereisaway-profile-stats' };
+
+  // 1) list every PR authored by the user (all states)
+  const prs = [];
+  for (let page = 1; page <= 3; page++) {
+    const res = await fetch(
+      `https://api.github.com/search/issues?q=is:pr+author:${encodeURIComponent(login)}&per_page=100&page=${page}`,
+      { headers: gh },
     );
-    const repos = user.repositories;
-    for (const r of repos.nodes) {
-      if (!r) continue;
-      for (const e of r.languages?.edges ?? []) {
-        bytes[e.node.name] = (bytes[e.node.name] || 0) + e.size;
-        if (e.node.color) colors[e.node.name] = e.node.color;
-      }
+    const body = await res.json();
+    if (!res.ok) throw new Error(`search/issues ${res.status}: ${body.message ?? ''}`);
+    for (const it of body.items ?? []) {
+      prs.push({ repo: it.repository_url.replace('https://api.github.com/repos/', ''), number: it.number });
     }
-    more = repos.pageInfo.hasNextPage;
-    cursor = repos.pageInfo.endCursor;
+    if ((body.items ?? []).length < 100) break;
   }
 
-  const total = Object.values(bytes).reduce((s, b) => s + b, 0) || 1;
-  return Object.entries(bytes)
+  // 2) accumulate additions per language across each PR's changed files
+  const byAdd = {};
+  async function scanPr(p) {
+    if (EXCLUDE_REPOS.has(p.repo.toLowerCase())) return;
+    for (let page = 1; page <= 5; page++) {
+      const res = await fetch(
+        `https://api.github.com/repos/${p.repo}/pulls/${p.number}/files?per_page=100&page=${page}`,
+        { headers: gh },
+      );
+      if (res.status !== 200) return;
+      const files = await res.json();
+      if (!Array.isArray(files) || files.length === 0) return;
+      for (const f of files) {
+        const fn = f.filename;
+        if (isTestFile(fn)) continue;
+        const m = fn.match(/\.([A-Za-z0-9]+)$/);
+        const ext = m ? m[1].toLowerCase() : '';
+        if (!ext || SKIP_EXT.has(ext)) continue;
+        const lang = LANG_BY_EXT[ext];
+        if (!lang) continue;
+        byAdd[lang] = (byAdd[lang] || 0) + (f.additions || 0);
+      }
+      if (files.length < 100) return;
+    }
+  }
+  for (let i = 0; i < prs.length; i += 8) {
+    await Promise.all(prs.slice(i, i + 8).map((p) => scanPr(p).catch(() => {})));
+  }
+
+  const total = Object.values(byAdd).reduce((a, b) => a + b, 0) || 1;
+  return Object.entries(byAdd)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 8)
-    .map(([name, b]) => ({
+    .map(([name, add]) => ({
       name,
-      pct: Math.round((b / total) * 1000) / 10,
-      color: colors[name] ?? null,
+      pct: Math.round((add / total) * 1000) / 10,
+      color: LANG_COLORS[name] ?? null,
     }));
 }
 
@@ -192,7 +250,7 @@ async function main() {
   }
   const authored = await fetchAuthoredTotals(LOGIN);
   const contributedTo = await fetchContributedTo(LOGIN);
-  const langs = await fetchLanguages(LOGIN);
+  const langs = await fetchPrLanguages(LOGIN);
   const streaks = calculateStreaks(contributions.days);
 
   const out = {
