@@ -1,0 +1,94 @@
+{
+  "name": "Zijun Li",
+  "login": "hereisaway",
+  "commits": 182,
+  "mergedPrs": 37,
+  "issues": 18,
+  "reviews": 2,
+  "contributedTo": 10,
+  "currentStreak": 4,
+  "longestStreak": 9,
+  "contribYear": 331,
+  "week": [
+    {
+      "day": "Sat",
+      "date": "2026-12-26",
+      "count": 0
+    },
+    {
+      "day": "Sun",
+      "date": "2026-12-27",
+      "count": 3
+    },
+    {
+      "day": "Mon",
+      "date": "2026-12-28",
+      "count": 0
+    },
+    {
+      "day": "Tue",
+      "date": "2026-12-29",
+      "count": 1
+    },
+    {
+      "day": "Wed",
+      "date": "2026-12-30",
+      "count": 1
+    },
+    {
+      "day": "Thu",
+      "date": "2026-12-31",
+      "count": 2
+    },
+    {
+      "day": "Fri",
+      "date": "2027-01-01",
+      "count": 19
+    }
+  ],
+  "weekStart": "Dec 26",
+  "weekEnd": "Jan 1",
+  "langs": [
+    {
+      "name": "C++",
+      "pct": 42.1,
+      "color": "#f34b7d"
+    },
+    {
+      "name": "Python",
+      "pct": 33.5,
+      "color": "#3572A5"
+    },
+    {
+      "name": "Rust",
+      "pct": 19.1,
+      "color": "#dea584"
+    },
+    {
+      "name": "Shell",
+      "pct": 2.4,
+      "color": "#89e051"
+    },
+    {
+      "name": "JavaScript",
+      "pct": 1.6,
+      "color": "#f1e05a"
+    },
+    {
+      "name": "HIP",
+      "pct": 1,
+      "color": "#4F3A4F"
+    },
+    {
+      "name": "HTML",
+      "pct": 0.3,
+      "color": "#e34c26"
+    },
+    {
+      "name": "Makefile",
+      "pct": 0,
+      "color": "#427819"
+    }
+  ],
+  "updatedAt": "2027-01-01T12:09:13.233Z"
+}

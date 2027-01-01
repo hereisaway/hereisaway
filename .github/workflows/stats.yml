@@ -1,45 +1,48 @@
-name: Update GitHub Stats
+name: Refresh stats card
+
 on:
   schedule:
-    - cron: "0 3 * * *"
-  workflow_dispatch: {}
-  push:
-    branches: [main]
-    paths:
-      - "scripts/gen-stats.mjs"
-      - ".github/workflows/stats.yml"
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
 permissions:
   contents: write
+
+concurrency:
+  group: refresh-stats
+  cancel-in-progress: true
+
 jobs:
-  stats:
+  refresh:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Generate stats
+
+      - name: Install deps
+        run: npm install --no-audit --no-fund
+
+      - name: Fetch GitHub data
+        run: node scripts/fetch.mjs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_LOGIN: hereisaway
-        run: node scripts/gen-stats.mjs
-      - name: Commit changes
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          STATS_LOGIN: hereisaway
+
+      - name: Render cards
+        run: node scripts/build.mjs
+
+      - name: Commit refreshed assets
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/stats-light.svg assets/stats-dark.svg
-          if git diff --staged --quiet; then
-            echo "No stats changes to commit."
-            exit 0
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore: refresh stats card"
+            git push
           fi
-          git commit -m "chore: update stats [skip ci]"
-          for i in 1 2 3; do
-            if git pull --rebase origin main && git push; then
-              echo "pushed on attempt $i"
-              break
-            fi
-            echo "push attempt $i failed, retrying..."
-            sleep 3
-          done

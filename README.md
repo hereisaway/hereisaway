@@ -1,23 +1,20 @@
-<div align="center">
+<h1 align="center">Zijun Li</h1>
 
-# Zijun Li <sub>(@hereisaway)</sub>
+<p align="center"><b>AI Infra · Inference Frameworks · Kernel Optimization · Speculative Decoding · Ascend NPU / CUDA</b></p>
 
-**AI Infra · Inference Frameworks · Kernel Optimization · Speculative Decoding · Ascend NPU / CUDA**
+<p align="center">
+  <a href="mailto:3335126979@qq.com"><img src="https://img.shields.io/badge/Email-3335126979%40qq.com-blue?logo=gmail&logoColor=white" alt="Email"></a>
+  <a href="https://github.com/hereisaway"><img src="https://img.shields.io/badge/GitHub-hereisaway-181717?logo=github" alt="GitHub"></a>
+</p>
 
-<a href="mailto:3335126979@qq.com"><img src="https://img.shields.io/badge/3335126979%40qq.com-EA4335?style=flat-square&logo=gmail&logoColor=white"></a>
-<a href="https://github.com/hereisaway"><img src="https://img.shields.io/badge/hereisaway-181717?style=flat-square&logo=github&logoColor=white"></a>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.png">
+    <img alt="GitHub stats for @hereisaway" src="assets/stats-light.png" width="880">
+  </picture>
+</p>
 
-<br/><br/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img alt="GitHub stats for @hereisaway" src="assets/stats-light.svg" width="860">
-</picture>
-
-<br/>
-<sub>Stats auto-refreshed daily by <a href=".github/workflows/stats.yml">GitHub Actions</a> · data from the GitHub GraphQL API</sub>
-
-</div>
+<p align="center"><sub>Stats auto-refreshed daily by <a href=".github/workflows/stats.yml">GitHub Actions</a> · data from the GitHub GraphQL API</sub></p>
 
 ---
 
