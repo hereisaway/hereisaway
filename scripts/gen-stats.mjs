@@ -16,8 +16,7 @@ async function main(){
   const u = data.user;
   let stars = 0; const langs = {};
   for (const nn of u.repositories.nodes){ stars += nn.stargazerCount; for (const e of nn.languages.edges){ langs[e.node.name] = (langs[e.node.name]||0) + e.size; } }
-  const cc = u.contributionsCollection;
-  const weeks = cc.contributionCalendar.weeks;
+  const cc = u.contributionsCollection, weeks = cc.contributionCalendar.weeks;
   const weekly = weeks.map(function(w){ return w.contributionDays.reduce(function(a,x){return a+x.contributionCount;},0); });
   const days = weeks.reduce(function(a,w){return a.concat(w.contributionDays);},[]).slice(-7);
   const thisWeek = days.reduce(function(a,x){return a+x.contributionCount;},0);
@@ -46,16 +45,13 @@ const buildCard = function buildCard(d, theme){
   p.push('<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">');
   p.push('<defs><linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+acc+'"/><stop offset="1" stop-color="'+acc2+'"/></linearGradient>');
   p.push('<clipPath id="barclip"><rect x="'+pad+'" y="266" width="494" height="12" rx="6"/></clipPath></defs>');
-  // card bg
   p.push('<rect x="0.5" y="0.5" width="'+(W-1)+'" height="'+(H-1)+'" rx="16" fill="'+bg+'" stroke="'+border+'"/>');
-  // header avatar
   p.push('<circle cx="50" cy="44" r="24" fill="url(#av)"/>');
   p.push('<text x="50" y="51" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">ZL</text>');
   p.push('<text x="90" y="40" font-size="20" font-weight="700" fill="'+text+'">'+esc(d.name||d.login)+'</text>');
-  p.push('<text x="90" y="62" font-size="13" fill="'+sub+'">@'+esc(d.login)+' · AI Infra · 昇腾 / CUDA 双后端</text>');
+  p.push('<text x="90" y="62" font-size="13" fill="'+sub+'">@'+esc(d.login)+' · AI Infra · Ascend NPU / CUDA</text>');
   p.push('<text x="'+(W-pad)+'" y="44" text-anchor="end" font-size="12" fill="'+sub+'">'+esc(d.updated||"")+'</text>');
   p.push('<line x1="'+pad+'" y1="84" x2="'+(W-pad)+'" y2="84" stroke="'+border+'"/>');
-  // chips 2x4
   var stats = [
     [d.commits,"Commits",acc],[d.prs,"Pull Requests",acc2],[d.issues,"Issues",acc],[d.reviews,"Reviews",acc2],
     [d.totalContributions,"Total Contributions",acc],[d.thisWeek,"This Week",acc2],[d.stars,"Stars",acc],[d.followers,"Followers",acc2]
@@ -72,7 +68,6 @@ const buildCard = function buildCard(d, theme){
     p.push('<text x="'+cx.toFixed(1)+'" y="'+(y+46)+'" text-anchor="middle" font-size="12" fill="'+sub+'">'+esc(stats[i][1])+'</text>');
   }
   p.push('<line x1="'+pad+'" y1="232" x2="'+(W-pad)+'" y2="232" stroke="'+border+'"/>');
-  // languages (left)
   p.push('<text x="'+pad+'" y="256" font-size="13" font-weight="700" fill="'+text+'">Top Languages</text>');
   var shown = d.topLangs.slice(0,5);
   var shownSum = shown.reduce(function(a,x){return a+x.s;},0);
@@ -89,7 +84,6 @@ const buildCard = function buildCard(d, theme){
     bx += w;
   }
   p.push('</g>');
-  // legend 3 per line
   for (var q=0;q<segs.length;q++){
     var rr = Math.floor(q/3), cc = q%3;
     var lx = pad + cc*165, ly = 300 + rr*18;
@@ -97,10 +91,9 @@ const buildCard = function buildCard(d, theme){
     p.push('<circle cx="'+(lx+5)+'" cy="'+(ly-4)+'" r="5" fill="'+segs[q].color+'"/>');
     p.push('<text x="'+(lx+16)+'" y="'+ly+'" font-size="12" fill="'+sub+'">'+esc(segs[q].name+"  "+pct+"%")+'</text>');
   }
-  // activity (right)
   var rx0 = 560, rW = W - pad - rx0, cTop = 266, cBot = 312, cH = cBot - cTop;
-  p.push('<text x="'+rx0+'" y="256" font-size="13" font-weight="700" fill="'+text+'">Contributions · 近 12 周</text>');
-  p.push('<text x="'+(W-pad)+'" y="256" text-anchor="end" font-size="12" fill="'+sub+'">本周 '+d.thisWeek+'</text>');
+  p.push('<text x="'+rx0+'" y="256" font-size="13" font-weight="700" fill="'+text+'">Contributions · last 12 weeks</text>');
+  p.push('<text x="'+(W-pad)+'" y="256" text-anchor="end" font-size="12" fill="'+sub+'">this week '+d.thisWeek+'</text>');
   var wk = (d.weekly && d.weekly.length) ? d.weekly.slice(-12) : [];
   var n = wk.length;
   if (n>0){
