@@ -29,13 +29,10 @@
 
 ### 🎯 主要方向
 
-| 🧩 推理框架 | ⚡ 算子优化 |
-| :--- | :--- |
-| vLLM · vLLM-Ascend · SGLang · pegainfer | 融合算子 · FlashAttention · GEMM · 确定性 / batch-invariant |
-
-| 🎯 投机解码 | 🧱 AI Infra |
-| :--- | :--- |
-| draft 模型训练 · decode 接受率优化 | RL 后训练 · 算子级 train/infer 一致性 |
+- 🧩 **推理框架** — vLLM · vLLM-Ascend · SGLang · pegainfer
+- ⚡ **算子优化** — 融合算子 · FlashAttention · GEMM · 确定性 / batch-invariant（昇腾 NPU & CUDA）
+- 🎯 **投机解码** — draft 模型训练 · decode 接受率优化
+- 🧱 **AI Infra** — RL 后训练 · 算子级 train/infer 一致性
 
 ### 🚀 Current Contributions
 
