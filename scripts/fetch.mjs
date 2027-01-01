@@ -113,7 +113,7 @@ async function fetchLanguages(login) {
   while (more) {
     const { user } = await gql(
       `query($login:String!,$cursor:String){ user(login:$login){
-        repositories(first:100, ownerAffiliations:OWNER, isFork:false, after:$cursor){
+        repositories(first:100, ownerAffiliations:OWNER, isFork:true, after:$cursor){
           pageInfo { hasNextPage endCursor }
           nodes { languages(first:100, orderBy:{field:SIZE,direction:DESC}){ edges { size node { name color } } } }
         }

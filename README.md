@@ -1,6 +1,6 @@
 <h1 align="center">Zijun Li</h1>
 
-<p align="center"><b>AI Infra · Inference Frameworks · Kernel Optimization · Speculative Decoding · Ascend NPU / CUDA</b></p>
+<p align="center"><b>AI Infra · LLM Inference · Kernel Optimization · Speculative Decoding · Ascend</b></p>
 
 <p align="center">
   <a href="mailto:3335126979@qq.com"><img src="https://img.shields.io/badge/Email-3335126979%40qq.com-blue?logo=gmail&logoColor=white" alt="Email"></a>
@@ -20,30 +20,22 @@
 
 ### 👋 About
 
-- 💬 Focused on **AI Infra / LLM inference**, building high-performance kernels and inference-framework adaptations across **Ascend NPU** and **CUDA**
-- 🛠 Python · C++ · CUDA · Rust
-- 🌱 Active contributor to vLLM / SGLang / RL-Kernel / AReaL / ASpec / pegainfer
-
-### 🎯 Focus Areas
-
-- 🧩 **Inference Frameworks** — vLLM · vLLM-Ascend · SGLang · pegainfer
-- ⚡ **Kernel Optimization** — fused kernels · FlashAttention · GEMM · deterministic / batch-invariant (Ascend NPU & CUDA)
-- 🎯 **Speculative Decoding** — draft-model training · decode acceptance optimization
-- 🧱 **AI Infra** — RL post-training · operator-level train/infer consistency
+🎯 AI Infra · LLM Inference · Kernel Optimization · Speculative Decoding
+<br>🛠️ Python · C++ · CUDA · Rust
+<br>🌱 Active contributor to vLLM · SGLang · RL-Kernel · AReaL · ASpec · pegainfer
 
 ### 🚀 Current Contributions
 
 <table>
   <thead>
-    <tr><th width="22%">Project</th><th width="24%">Area</th><th width="54%">About</th></tr>
+    <tr><th width="20%">Project</th><th width="26%">Area</th><th width="54%">About</th></tr>
   </thead>
   <tbody>
-    <tr><td><a href="https://github.com/RL-Align/RL-Kernel">RL-Kernel</a></td><td>Kernel · AI Infra</td><td>Deterministic / batch-invariant GEMM, RoPE / MLA kernels, multi-GPU backend cache</td></tr>
-    <tr><td><a href="https://github.com/vllm-project/vllm-ascend">vLLM-Ascend</a></td><td>Inference · Ascend</td><td>Model support on Ascend (MiniCPM5 etc.) and NPU recipes</td></tr>
-    <tr><td><a href="https://github.com/vllm-project/vllm-omni">vLLM-Omni</a></td><td>Inference · Kernel</td><td>Fused SwiGLU + Triton MoT RMSNorm, BAGEL Ascend recipe</td></tr>
-    <tr><td><a href="https://github.com/sgl-project/sglang-omni">SGLang-Omni</a></td><td>Inference · Ascend</td><td>Nemotron 3.5 ASR encoder graph capture (Ascend)</td></tr>
-    <tr><td><a href="https://github.com/pegainfer-project/pegainfer">pegainfer</a></td><td>Inference · Kernel</td><td>Fused QKV norm/rope/cache + batched paged NZ attention (Ascend)</td></tr>
-    <tr><td><a href="https://github.com/areal-project/AReaL">AReaL</a></td><td>Kernel</td><td>Grouped FP8 GEMM, tree_attn flash-decoding, fused packed attention</td></tr>
-    <tr><td><a href="https://github.com/inclusionAI/ASpec">ASpec</a></td><td>Speculative Decoding</td><td>Draft training, decode acceptance, MTP fusion</td></tr>
+    <tr><td><a href="https://github.com/RL-Align/RL-Kernel">RL-Kernel</a></td><td>RL post-training infrastructure</td><td>High-performance RL post-training infra for GRPO / PPO, built for bitwise operator-level train–infer consistency and extreme memory efficiency.</td></tr>
+    <tr><td><a href="https://github.com/vllm-project/vllm-omni">vLLM-Omni</a></td><td>Diffusion / multimodal inference</td><td>A vLLM framework for efficient inference of omni-modality generative models — diffusion, video and audio.</td></tr>
+    <tr><td><a href="https://github.com/sgl-project/sglang-omni">SGLang-Omni</a></td><td>Speech / omni serving runtime</td><td>High-performance serving runtime for interactive omni-modal systems, including speech / ASR workloads.</td></tr>
+    <tr><td><a href="https://github.com/pegainfer-project/pegainfer">pegainfer</a></td><td>LLM inference engine</td><td>Pure Rust + CUDA LLM inference engine — no PyTorch, OpenAI-compatible, serves models from Qwen3 to Kimi-K2.</td></tr>
+    <tr><td><a href="https://github.com/areal-project/AReaL">AReaL</a></td><td>Agentic RL framework</td><td>An RL bridge / framework for building and training LLM-based agent applications, made simple and flexible.</td></tr>
+    <tr><td><a href="https://github.com/inclusionAI/ASpec">ASpec</a></td><td>Speculative decoding</td><td>A high-throughput training framework for speculative-decoding models (draft / MTP).</td></tr>
   </tbody>
 </table>
