@@ -134,13 +134,18 @@ const LANG_COLORS = {
   Metal: '#8f14e9', Assembly: '#6E4C13', Java: '#b07219', HTML: '#e34c26',
 };
 
-function isTestFile(fn) {
+function skipPath(fn) {
   return (
     /(^|\/)(tests?|testing)\//i.test(fn) ||
+    /(^|\/)(\.buildkite|\.github|\.gitlab|\.claude|ci|\.ci|recipes?|examples?|samples?|docs?|benchmarks?|third[_-]?party|vendor)\//i.test(fn) ||
     /(^|\/)test_[^/]*$/i.test(fn) ||
     /_test\.[A-Za-z0-9]+$/i.test(fn) ||
     /\.test\.[A-Za-z0-9]+$/i.test(fn)
   );
+}
+
+function skipPrTitle(title) {
+  return /^(docs?|chore|ci|build|style|test|release)(\(|:|\s|$)/i.test(title) || /\brecipe/i.test(title);
 }
 
 async function fetchPrLanguages(login) {
@@ -156,7 +161,7 @@ async function fetchPrLanguages(login) {
     const body = await res.json();
     if (!res.ok) throw new Error(`search/issues ${res.status}: ${body.message ?? ''}`);
     for (const it of body.items ?? []) {
-      prs.push({ repo: it.repository_url.replace('https://api.github.com/repos/', ''), number: it.number });
+      prs.push({ repo: it.repository_url.replace('https://api.github.com/repos/', ''), number: it.number, title: it.title });
     }
     if ((body.items ?? []).length < 100) break;
   }
@@ -165,6 +170,7 @@ async function fetchPrLanguages(login) {
   const byAdd = {};
   async function scanPr(p) {
     if (EXCLUDE_REPOS.has(p.repo.toLowerCase())) return;
+    if (skipPrTitle(p.title || '')) return;
     for (let page = 1; page <= 5; page++) {
       const res = await fetch(
         `https://api.github.com/repos/${p.repo}/pulls/${p.number}/files?per_page=100&page=${page}`,
@@ -175,7 +181,7 @@ async function fetchPrLanguages(login) {
       if (!Array.isArray(files) || files.length === 0) return;
       for (const f of files) {
         const fn = f.filename;
-        if (isTestFile(fn)) continue;
+        if (skipPath(fn)) continue;
         const m = fn.match(/\.([A-Za-z0-9]+)$/);
         const ext = m ? m[1].toLowerCase() : '';
         if (!ext || SKIP_EXT.has(ext)) continue;
