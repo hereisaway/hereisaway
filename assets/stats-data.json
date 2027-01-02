@@ -1,20 +1,15 @@
 {
   "name": "Zijun Li",
   "login": "hereisaway",
-  "commits": 185,
-  "mergedPrs": 37,
+  "commits": 187,
+  "mergedPrs": 38,
   "issues": 18,
   "reviews": 2,
   "contributedTo": 10,
-  "currentStreak": 4,
+  "currentStreak": 5,
   "longestStreak": 9,
-  "contribYear": 334,
+  "contribYear": 336,
   "week": [
-    {
-      "day": "Sat",
-      "date": "2026-12-26",
-      "count": 0
-    },
     {
       "day": "Sun",
       "date": "2026-12-27",
@@ -44,46 +39,41 @@
       "day": "Fri",
       "date": "2027-01-01",
       "count": 22
+    },
+    {
+      "day": "Sat",
+      "date": "2027-01-02",
+      "count": 2
     }
   ],
-  "weekStart": "Dec 26",
-  "weekEnd": "Jan 1",
+  "weekStart": "Dec 27",
+  "weekEnd": "Jan 2",
   "langs": [
     {
       "name": "Python",
-      "pct": 75.5,
+      "pct": 57.8,
       "color": "#3572A5"
     },
     {
       "name": "Rust",
-      "pct": 18.1,
+      "pct": 41.4,
       "color": "#dea584"
     },
     {
-      "name": "Shell",
-      "pct": 5.1,
-      "color": "#89e051"
-    },
-    {
-      "name": "JavaScript",
-      "pct": 0.9,
-      "color": "#f1e05a"
-    },
-    {
       "name": "Cuda",
-      "pct": 0.2,
+      "pct": 0.5,
       "color": "#3A4E3A"
     },
     {
       "name": "C++",
-      "pct": 0.1,
+      "pct": 0.2,
       "color": "#f34b7d"
     },
     {
       "name": "C",
-      "pct": 0,
+      "pct": 0.1,
       "color": "#555555"
     }
   ],
-  "updatedAt": "2027-01-01T14:29:37.053Z"
+  "updatedAt": "2027-01-02T05:44:07.916Z"
 }
